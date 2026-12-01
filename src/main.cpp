@@ -10,7 +10,7 @@ const unsigned int SCR_WIDTH = 800;
 const unsigned int SCR_HEIGHT = 600;
 
 // compiling a shader
-const char *vertextShaderSource = "#version 330 core\n"
+const char *vertexShaderSource = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
     "void main()\n"
     "{\n"
@@ -72,6 +72,7 @@ int main() {
     // -- glad: load all OpenGL func ptr
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         std::cout << "Failed to initialize GLAD" << std::endl;
+        glfwTerminate();
         return -1;
     }
 
@@ -81,7 +82,7 @@ int main() {
     // -- build and comp shader prog
     // vertex shader
     unsigned int vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vertexShader, 1, &vertextShaderSource, NULL);
+    glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
     glCompileShader(vertexShader);
     // check vertex shader
     int success;
@@ -110,13 +111,13 @@ int main() {
     glAttachShader(shaderProgram,fragmentShader);
     glLinkProgram(shaderProgram);
     // check shader program obj
-    glGetShaderiv(shaderProgram, GL_COMPILE_STATUS, &success);
+    glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
     if (!success) {
-        glGetShaderInfoLog(shaderProgram, 512, NULL, infoLog);
+        glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
         std::cout << "Error::SHADER::SHADERPROGRAM::COMPILATION_FAILED\n" << infoLog << std::endl;
     }
-    glDeleteProgram(vertexShader);
-    glDeleteProgram(fragmentShader);
+    glDeleteShader(vertexShader);
+    glDeleteShader(fragmentShader);
 
     // setup vertex data and config vertex attributes
     // float vertices[] = {
